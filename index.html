@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Interactiva: Linters en Python</title>
+    <style>
+        /* === ESTILOS GLOBALES Y DE ESCRITORIO === */
+        body {
+            font-family: Arial, sans-serif; background-color: #f0f0f0; margin: 0;
+            padding: 40px; display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; box-sizing: border-box; transition: padding 0.3s ease;
+        }
+
+        .slideshow-container { position: relative; width: 90%; max-width: 960px; }
+        
+        .slide {
+            display: none; background-color: #fff; border: 1px solid #ccc;
+            height: 540px; padding: 40px 60px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            flex-direction: column; justify-content: center; position: relative;
+            box-sizing: border-box;
+        }
+
+        .fade { animation-name: fade; animation-duration: 0.5s; }
+        @keyframes fade { from {opacity: .4} to {opacity: 1} }
+
+        .prev, .next {
+            cursor: pointer; position: absolute; top: 50%; transform: translateY(-50%);
+            width: 50px; height: 50px; background-color: #cccccc; color: #333;
+            border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            display: flex; justify-content: center; align-items: center;
+            font-weight: bold; font-size: 24px; transition: all 0.3s ease;
+            user-select: none; z-index: 10;
+        }
+
+        .prev { left: -70px; }
+        .next { right: -70px; }
+        .prev:hover, .next:hover { background-color: #aaaaaa; }
+
+        .slide h1 { font-size: 3.5em; text-align: center; border-bottom: 4px solid #11a800; padding-bottom: 20px; color: #005A9C; }
+        .slide h2 { font-size: 2.8em; margin-top: 0; margin-bottom: 30px; text-align: center; color: #005A9C; }
+        .single-content { text-align: center; }
+        .single-content p { font-size: 1.5em; color: #444; }
+        .single-content pre { font-size: 1.2em; display: inline-block; text-align: left; max-width: 100%; }
+        pre { background-color: #2d3636; color: #fff; padding: 15px; border-radius: 5px; font-size: 1.1em; white-space: pre-wrap; }
+        .footer { position: absolute; bottom: 20px; right: 40px; font-size: 1em; color: #888; }
+
+        /* === MEDIA QUERIES === */
+        @media screen and (max-width: 768px) {
+            body { padding: 15px; }
+            .slideshow-container { width: 100%; padding-bottom: 75px; }
+            .slide { height: auto; min-height: 75vh; padding: 20px 25px; }
+            .prev, .next { top: auto; bottom: 15px; width: 45px; height: 45px; }
+            .prev { left: 50%; transform: translateX(-110%); }
+            .next { left: 50%; transform: translateX(10%); right: auto; }
+            .slide h1 { font-size: 2.2em; }
+            .slide h2 { font-size: 1.8em; }
+            .single-content p { font-size: 1.1em; }
+            .single-content pre { font-size: 1em; }
+            .footer { font-size: 0.8em; right: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slideshow-container">
+        
+        <div class="slide fade">
+            <h1>Cheat Sheet de Python</h1>
+            <h2 style="color:#333; border:none;">Linters</h2>
+            <div class="footer">1 / 16</div>
+        </div>
+
+        <div class="slide fade">
+            <h2>¿Qué es un Linter?</h2>
+            <div class="single-content"><p>Una herramienta de análisis de código que <strong>revisa</strong> tu código en busca de errores, bugs, inconsistencias de estilo y complejidad sin necesidad de ejecutarlo.</p></div>
+            <div class="footer">2 / 16</div>
+        </div>
+        
+        <div class="slide fade">
+            <h2>Linter vs. Formatter</h2>
+            <div class="single-content"><p><strong>Formatter (`black`):</strong> Coge tu código y lo <strong>reescribe</strong> para que se vea bonito. No le importa si el código funciona.<br><br><strong>Linter (`flake8`, `ruff`):</strong> Lee tu código y te <strong>avisa</strong> de los problemas. No lo modifica.</p></div>
+            <div class="footer">3 / 16</div>
+        </div>
+
+        <div class="slide fade">
+            <h2>¿Qué Problemas Detecta? (Estilo)</h2>
+            <div class="single-content"><p>Violaciones de la guía de estilo PEP 8, como espacios incorrectos, longitud de línea, etc.</p><pre><code># Un linter te avisaría de:
+# - Falta un espacio después de la coma
+# - La línea es demasiado larga
+mi_lista=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]</code></pre></div>
+            <div class="footer">4 / 16</div>
+        </div>
+        
+        <div class="slide fade">
+            <h2>¿Qué Problemas Detecta? (Bugs)</h2>
+            <div class="single-content"><p>Errores lógicos y bugs potenciales que Python permitiría ejecutar pero que casi siempre son un error.</p><pre><code>import os # Linter: "Módulo 'os' importado pero no usado"
+
+def mi_funcion():
+    nombre = "Ana" # Linter: "Variable 'nombre' asignada pero no usada"
+    return True</code></pre></div>
+            <div class="footer">5 / 16</div>
+        </div>
+
+        <div class="slide fade">
+            <h2>Beneficios de Usar un Linter</h2>
+            <div class="single-content"><p>1. <strong>Encontrar bugs antes:</strong> Ahorra tiempo de depuración.<br>2. <strong>Mantener un estilo consistente:</strong> Crucial para trabajar en equipo.<br>3. <strong>Aprender buenas prácticas:</strong> Te enseña a escribir mejor código.<br>4. <strong>Reducir la complejidad:</strong> Te avisa si una función es demasiado larga o complicada.</p></div>
+            <div class="footer">6 / 16</div>
+        </div>
+        
+        <div class="slide fade">
+            <h2>El Clásico: <code>flake8</code></h2>
+            <div class="single-content"><p>Durante años, `flake8` ha sido el linter estándar. Es una combinación de varias herramientas:</p><p>`pycodestyle` (revisa PEP 8) + `pyflakes` (revisa bugs).</p></div>
+            <div class="footer">7 / 16</div>
+        </div>
+
+        <div class="slide fade">
+            <h2>Uso de <code>flake8</code></h2>
+            <div class="single-content"><p>Se instala con `pip` y se ejecuta desde la terminal.</p><pre><code>pip install flake8
+
+# Revisa todos los archivos .py de la carpeta actual
+flake8 .</code></pre></div>
+            <div class="footer">8 / 16</div>
+        </div>
+        
+        <div class="slide fade">
+            <h2>Ejemplo de Salida de <code>flake8</code></h2>
+            <div class="single-content"><p>Te dice el archivo, la línea, la columna y el código del error.</p><pre><code># Código en mi_archivo.py
+def mi_funcion( ): # Espacio extra antes de ()
+    nombre ="Ana"  # Sin espacio alrededor de =
+
+# Salida de flake8
+# mi_archivo.py:1:16: E231 missing whitespace after ','
+# mi_archivo.py:2:11: E225 missing whitespace around operator</code></pre></div>
+            <div class="footer">9 / 16</div>
+        </div>
+        
+        <div class="slide fade">
+            <h2>El Moderno: <code>ruff</code></h2>
+            <div class="single-content"><p>Es el nuevo estándar de la industria. Es un linter y formateador extremadamente rápido (escrito en Rust) que reemplaza a `flake8`, `isort` y muchas otras herramientas en una sola.</p></div>
+            <div class="footer">10 / 16</div>
+        </div>
+        
+        <div class="slide fade">
+            <h2>¿Por qué <code>ruff</code>?</h2>
+            <div class="single-content"><p><strong>Velocidad:</strong> Es 10-100 veces más rápido que otras herramientas.<br><strong>Todo en uno:</strong> Linter, formateador, ordenador de imports, etc.<br><strong>Excelente integración:</strong> Funciona a la perfección con editores como VS Code.<br><strong>Configuración Sencilla.</strong></p></div>
+            <div class="footer">11 / 16</div>
+        </div>
+        
+        <div class="slide fade">
+            <h2>Uso de <code>ruff</code></h2>
+            <div class="single-content"><p>La instalación y el uso son muy sencillos.</p><pre><code>pip install ruff
+
+# Revisa todos los archivos
+ruff check .
+
+# Revisa y arregla automáticamente lo que pueda
+ruff check . --fix</code></pre></div>
+            <div class="footer">12 / 16</div>
+        </div>
+
+        <div class="slide fade">
+            <h2>Configuración de Linters</h2>
+            <div class="single-content"><p>Tanto `flake8` como `ruff` se pueden configurar para ignorar ciertas reglas o ajustar parámetros (como la longitud de línea) en un archivo de configuración como `pyproject.toml`.</p></div>
+            <div class="footer">13 / 16</div>
+        </div>
+        
+        <div class="slide fade">
+            <h2>Integración en el Flujo de Trabajo</h2>
+            <div class="single-content"><p>Los linters se integran en los editores de código para darte feedback en tiempo real (con líneas subrayadas) y en sistemas de `pre-commit` para revisar el código antes de subirlo a un repositorio.</p></div>
+            <div class="footer">14 / 16</div>
+        </div>
+        
+        <div class="slide fade">
+            <h2>Regla de Oro</h2>
+            <div class="single-content"><p><strong>Formatter + Linter = ❤️</strong><br><br>Usa `black` para formatear tu código automáticamente y `ruff` para que te avise de errores de estilo y bugs.</p></div>
+            <div class="footer">15 / 16</div>
+        </div>
+        
+        <div class="slide fade">
+            <h2>Conclusión</h2>
+            <div class="single-content"><p>Usar un linter no es opcional en el desarrollo profesional. Es una herramienta esencial que actúa como tu primer par de ojos, garantizando la calidad y consistencia de tu código.</p></div>
+            <div class="footer">16 / 16</div>
+        </div>
+
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+    </div>
+
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("slide");
+            if (n > slides.length) { slideIndex = 1 } 
+            if (n < 1) { slideIndex = slides.length }
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            
+            slides[slideIndex - 1].style.display = "flex";
+        }
+    </script>
+
+</body>
+</html>
